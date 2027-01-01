@@ -1,0 +1,12 @@
+  keep-repo-active:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Create/Update heartbeat file
+        run: |
+          date > heartbeat.txt
+          git config user.name "GitHub Actions"
+          git config user.email "actions@github.com"
+          git add heartbeat.txt
+          git commit -m "Monthly heartbeat: keep scheduled workflow active" || exit 0
+          git push
