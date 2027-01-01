@@ -1,0 +1,15 @@
+name: Keep ModelScope Space Alive
+
+on:
+  schedule:
+    - cron: '*/10 * * * *'  # 每10分钟运行一次
+  workflow_dispatch:        # 支持手动触发
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping ModelScope Space
+        run: |
+          curl -s -o /dev/null -w "%{http_code}" https://kebe001-astrbot-xx.ms.show
+        # 注意：GitHub Actions 的定时任务可能有延迟，这是正常现象
